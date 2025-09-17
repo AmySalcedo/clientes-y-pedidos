@@ -1,0 +1,83 @@
+USE clientes_pedidos;
+
+CREATE TABLE IF NOT EXISTS clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100),
+    direccion VARCHAR(255),
+    telefono VARCHAR(20)
+);
+
+CREATE TABLE IF NOT EXISTS pedidos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente_id INT,
+    fecha DATE,
+    total DECIMAL(10,2),
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id)
+);
+
+INSERT INTO clientes (nombre, direccion, telefono) VALUES
+('Ana Gómez', 'Av. Siempre Viva 123', '555-1234'),
+('Luis Torres', 'Calle Luna 456', '555-5678'),
+('María López', 'Pasaje Sol 789', '555-9012'),
+('Pedro Rojas', 'Carrera Estrella 321', '555-3456'),
+('Laura Méndez', 'Calle Nube 654', '555-7890');
+
+INSERT INTO pedidos (cliente_id, fecha, total) VALUES
+(6, '2025-09-01', 150.00),
+(6, '2025-09-10', 200.00),
+(7, '2025-09-05', 300.50),
+(7, '2025-09-12', 99.99),
+(8, '2025-09-07', 120.00),
+(9, '2025-09-03', 50.00),
+(10, '2025-09-09', 75.25),
+(8, '2025-09-11', 80.00),
+(9, '2025-09-14', 180.00),
+(6, '2025-09-15', 220.00);
+
+
+SELECT * FROM clientes;
+SELECT * FROM pedidos;
+
+SELECT c.id, c.nombre, c.direccion, c.telefono,
+       p.id AS pedido_id, p.fecha, p.total
+FROM clientes c
+LEFT JOIN pedidos p ON c.id = p.cliente_id;
+
+SELECT c.id, c.nombre, c.direccion, c.telefono,
+       p.id AS pedido_id, p.fecha, p.total
+FROM clientes c
+LEFT JOIN pedidos p ON c.id = p.cliente_id;
+
+
+SELECT c.id, c.nombre, c.direccion, c.telefono,
+       p.id AS pedido_id, p.fecha, p.total
+FROM clientes c
+INNER JOIN pedidos p ON c.id = p.cliente_id;
+
+SELECT * FROM pedidos WHERE cliente_id = 2;
+
+SELECT c.id, c.nombre, SUM(p.total) AS total_pedidos
+FROM clientes c
+JOIN pedidos p ON c.id = p.cliente_id
+GROUP BY c.id, c.nombre;
+
+DELETE FROM pedidos WHERE cliente_id = 3;
+DELETE FROM clientes WHERE id = 3;
+
+SELECT c.id, c.nombre, COUNT(p.id) AS cantidad_pedidos
+FROM clientes c
+JOIN pedidos p ON c.id = p.cliente_id
+GROUP BY c.id, c.nombre
+ORDER BY cantidad_pedidos DESC
+LIMIT 3;
+
+
+INSERT INTO clientes (id, nombre, direccion, telefono)
+VALUES (3, 'María López', 'Pasaje Sol 789', '555-9012');
+
+
+SELECT * FROM clientes WHERE id = 3;
+
+SELECT * FROM clientes;
+SELECT id, nombre FROM clientes;
+
